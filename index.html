@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameHub — Level Up Your Library</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Level up your library.</h1>
+            <p class="hero-subtitle">Digital games, instant delivery — built for gamers.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('games')">Browse Games</button>
+                <button class="btn btn-secondary" onclick="scrollToSection('deals')">View Deals</button>
+            </div>
+        </div>
+        <div class="hero-glow"></div>
+    </section>
+
+    <!-- Featured Games Section -->
+    <section id="games" class="games-section">
+        <div class="container">
+            <h2 class="section-title">Featured Games</h2>
+            <div class="games-grid" id="gamesGrid">
+                <!-- Games will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <div class="container">
+            <h2 class="section-title">Browse by Category</h2>
+            <div class="categories-grid">
+                <div class="category-card" data-category="all" onclick="filterGames('all')">
+                    <div class="category-icon">🎮</div>
+                    <h3>All Games</h3>
+                </div>
+                <div class="category-card" data-category="action" onclick="filterGames('action')">
+                    <div class="category-icon">⚔️</div>
+                    <h3>Action</h3>
+                </div>
+                <div class="category-card" data-category="rpg" onclick="filterGames('rpg')">
+                    <div class="category-icon">🗡️</div>
+                    <h3>RPG</h3>
+                </div>
+                <div class="category-card" data-category="indie" onclick="filterGames('indie')">
+                    <div class="category-icon">✨</div>
+                    <h3>Indie</h3>
+                </div>
+                <div class="category-card" data-category="multiplayer" onclick="filterGames('multiplayer')">
+                    <div class="category-icon">👥</div>
+                    <h3>Multiplayer</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="container">
+            <h2 class="section-title">About The Store</h2>
+            <p class="about-text">
+                A small indie gaming shop — simple, honest, and built with passion for players who love collecting worlds more than clutter.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Need help with a purchase?</h2>
+            <p class="contact-subtitle">Fast replies. Real support. No NPC responses.</p>
+            <div class="contact-form-container">
+                <form class="contact-form" id="contactForm">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea placeholder="Your Message" rows="4" required></textarea>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+                <div class="contact-info">
+                    <p>Or reach us directly:</p>
+                    <a href="mailto:support@gamehub.store" class="contact-email">support@gamehub.store</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>GameHub</h3>
+                </div>
+                <div class="footer-links">
+                    <a href="mailto:support@gamehub.store">Contact</a>
+                </div>
+                <div class="footer-copyright">
+                    <p>&copy; 2024 GameHub. All rights reserved.</p>
+                    <p class="footer-tagline">Play smart. Collect wisely. Level up.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Button (Floating) -->
+    <button class="cart-button" id="cartButton" onclick="toggleCart()">
+        <span class="cart-icon">🛒</span>
+        <span class="cart-count" id="cartCount">0</span>
+    </button>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="cart-close" onclick="toggleCart()">×</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="cart-empty">Your cart is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Total: $<span id="cartTotal">0.00</span></strong>
+            </div>
+            <button class="btn btn-primary btn-checkout">Checkout</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
